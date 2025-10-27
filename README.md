@@ -98,7 +98,7 @@ Este projeto focou nos seguintes conceitos do Spring Boot:
 - 💰 Resumo financeiro (receitas/despesas/saldo)
 - 🔍 Filtros por data, categoria e tipo
 - 📱 Interface responsiva
-- �� Sistema de notificações (toast)
+
 
 ## 🤝 Contribuindo
 
