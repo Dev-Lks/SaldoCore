@@ -1,113 +1,52 @@
-# 💰 Contas.cc - Gerenciador de Finanças Pessoais
+# Contas.cc — API Financeira em Java + Spring Boot
 
-Um projeto full-stack de portfólio para gerenciamento de finanças pessoais, desenvolvido com foco no aprendizado de **Spring Boot** (back-end) e integração com **React/TypeScript** (front-end).
+Gerenciador de finanças pessoais com **API REST em Java 21 + Spring Boot 3.5**, persistência com **Spring Data JPA + Flyway**, suporte a **PostgreSQL** e **H2**, validação com **Bean Validation**, documentação **OpenAPI/Swagger** e testes unitários e de integração (**JUnit 5, Mockito e MockMvc**).
 
-## 🎯 Objetivo do Projeto
+## Stack Back-end (`api-contas/`)
 
-Este projeto foi criado exclusivamente para **portfólio pessoal**, com o objetivo principal de aprender e demonstrar habilidades em **Spring Boot** e integração full-stack. O front-end em React serve como interface para consumir a API desenvolvida no back-end, permitindo praticar conceitos como REST APIs, validação, persistência de dados e arquitetura em camadas.
+- **Java 21 (LTS)** & **Spring Boot 3.5.7**
+- **Spring Web** + **Jakarta Bean Validation** + `@RestControllerAdvice` padronizado
+- **Spring Data JPA** + **Flyway Migrations** (`V1__create_transactions_table.sql`)
+- **PostgreSQL 16** (perfil `postgres` / Docker Compose) & **H2** (modo local padrão/testes)
+- **Springdoc OpenAPI / Swagger UI** (`/swagger-ui.html`)
+- **JUnit 5 + Mockito + MockMvc** + **GitHub Actions CI**
 
-## 🏗️ Arquitetura
+## Principais Endpoints
 
-### Back-end (Spring Boot)
-- Localizado em `api-contas/`
-- API REST para gerenciamento de transações
-- Persistência com JPA/Hibernate
-- Validação e tratamento de erros
+| Método | Rota | Descrição |
+|---|---|---|
+| `GET` | `/api/transactions` | Lista transações com filtros opcionais (`type`, `category`, `startDate`, `endDate`) |
+| `GET` | `/api/transactions/paged` | Listagem paginada e ordenada (`page`, `size`, `sort`) |
+| `GET` | `/api/transactions/{id}` | Busca transação por ID |
+| `GET` | `/api/transactions/summary` | Resumo financeiro (`totalIncome`, `totalExpense`, `balance`, `byCategory`) |
+| `POST` | `/api/transactions` ou `/api/transactions/create` | Cria transação com validação de entrada |
+| `PUT` | `/api/transactions/{id}` | Atualiza transação existente |
+| `DELETE` | `/api/transactions/{id}` | Remove transação por ID |
 
-### Front-end (React + TypeScript)
-- Localizado em `contascc/`
-- Interface moderna com Tailwind CSS
-- Consumo da API via Axios
-- Gerenciamento de estado com hooks customizados
+## Como Rodar
 
-## 🚀 Quick Start
-
-### Pré-requisitos
-- Java 17+ (para Spring Boot)
-- Node.js 18+ e pnpm (para React)
-- PostgreSQL/MySQL (ou H2 para desenvolvimento)
-
-### Instalação e Execução
-
-1. **Clone o repositório**
-   ```bash
-   git clone <seu-repo>
-   cd contas.cc
-   ```
-
-2. **Back-end (Spring Boot)**
-   ```bash
-   cd api-contas
-   ./mvnw spring-boot:run  # ou mvn spring-boot:run
-   # API rodará em http://localhost:8080
-   ```
-
-3. **Front-end (React)**
-   ```bash
-   cd contascc
-   pnpm install
-   pnpm run dev
-   # App rodará em http://localhost:5173
-   ```
-
-## 📁 Estrutura do Projeto
-
+### Com Docker Compose (API + PostgreSQL 16)
+```bash
+docker compose up --build
 ```
-contas.cc/
-├── api-contas/          # Back-end Spring Boot
-│   ├── src/
-│   ├── pom.xml
-│   └── ...
-├── contascc/            # Front-end React/TypeScript
-│   ├── src/
-│   ├── package.json
-│   └── ...
-├── .gitignore
-└── README.md
+Acesse o Swagger UI em `http://localhost:8080/swagger-ui.html`.
+
+### Localmente com Maven Wrapper (H2 em memória)
+```bash
+cd api-contas
+./mvnw spring-boot:run
 ```
 
-## 🔧 Tecnologias Utilizadas
+### Executar Testes
+```bash
+cd api-contas
+./mvnw test
+```
 
-### Back-end
-- **Spring Boot** - Framework principal
-- **Spring Data JPA** - Persistência
-- **Spring Validation** - Validação de dados
-- **H2/PostgreSQL** - Banco de dados
-
-### Front-end
-- **React 19** - Framework UI
-- **TypeScript** - Tipagem estática
-- **Tailwind CSS** - Estilização
-- **React Hook Form + Zod** - Validação de formulários
-- **Axios** - Cliente HTTP
-
-## 🎓 Aprendizado com Spring Boot
-
-Este projeto focou nos seguintes conceitos do Spring Boot:
-- Configuração de projeto com Spring Initializr
-- Criação de entidades JPA e repositórios
-- Desenvolvimento de controllers REST
-- Validação de entrada com Bean Validation
-- Tratamento de exceções globais
-- Configuração de CORS para integração com front-end
-- Testes unitários e de integração
-
-## 📊 Funcionalidades
-
-- ✅ CRUD completo de transações
-- 💰 Resumo financeiro (receitas/despesas/saldo)
-- 🔍 Filtros por data, categoria e tipo
-- 📱 Interface responsiva
-
-
-## 🤝 Contribuindo
-
-Este é um projeto pessoal de portfólio. Sinta-se livre para usar como referência!
-
-## 📄 Licença
-
-MIT License
-
----
-
-**Desenvolvido com ❤️ para demonstrar aprendizado em Spring Boot e desenvolvimento full-stack.**
+## Front-end (`contascc/`)
+Interface em **React 19 + TypeScript + Tailwind CSS + Axios** consumindo a API REST.
+```bash
+cd contascc
+pnpm install
+pnpm dev
+```

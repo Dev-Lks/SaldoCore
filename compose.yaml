@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: contas-postgres
+    environment:
+      POSTGRES_DB: contas_cc
+      POSTGRES_USER: ${DB_USER:-contas}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-contas123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - contas_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-contas} -d contas_cc"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./api-contas
+    container_name: contas-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://postgres:5432/contas_cc
+      DB_USER: ${DB_USER:-contas}
+      DB_PASSWORD: ${DB_PASSWORD:-contas123}
+    ports:
+      - "8080:8080"
+
+volumes:
+  contas_pgdata:
