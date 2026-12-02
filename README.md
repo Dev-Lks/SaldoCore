@@ -1,4 +1,4 @@
-# Contas.cc — API Financeira em Java + Spring Boot
+# SaldoCore — API Financeira em Java + Spring Boot
 
 Gerenciador de finanças pessoais com **API REST em Java 21 + Spring Boot 3.5**, persistência com **Spring Data JPA + Flyway**, suporte a **PostgreSQL** e **H2**, validação com **Bean Validation**, documentação **OpenAPI/Swagger** e testes unitários e de integração (**JUnit 5, Mockito e MockMvc**).
 
